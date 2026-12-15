@@ -1,0 +1,108 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-1330
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.itservicesmanagementisco1330.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-1330")
+  (:iri-base "https://itonami.cloud/ns/it-services-management-isco-1330#")
+
+  (class :it-services-management-isco-1330/InfrastructureAsset
+    (:extends [:kotoba/Resource])
+    (:implements [:it-services-management-isco-1330/DomainGovernedArtifact])
+    (:primary-key :it-services-management-isco-1330/entityId)
+    (:required [:it-services-management-isco-1330/entityId :it-services-management-isco-1330/assetTag :it-services-management-isco-1330/rackPosition :it-services-management-isco-1330/powerDrawKw :it-services-management-isco-1330/isOperational :it-services-management-isco-1330/lastInventoryCheck])
+    (:invariant "For every ChangeRecord with changeType in [power-cycle, data-migration], a linked GovernanceGate must have isApproved = true.")
+    (:meaning "Enforces that no high or safety-critical action proceeds without an approved GovernanceGate."))
+
+  (class :it-services-management-isco-1330/WalkthroughRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:it-services-management-isco-1330/DomainGovernedArtifact])
+    (:primary-key :it-services-management-isco-1330/entityId)
+    (:required [:it-services-management-isco-1330/entityId :it-services-management-isco-1330/robotId :it-services-management-isco-1330/startedAt :it-services-management-isco-1330/completedAt :it-services-management-isco-1330/cableTraceCount :it-services-management-isco-1330/anomalyFlag])
+    (:invariant "For every WalkthroughRecord where startedAt is set, completedAt must also be set within 24 hours.")
+    (:meaning "Ensures that every initiated walkthrough reaches a terminal state."))
+
+  (class :it-services-management-isco-1330/GovernanceGate
+    (:extends [:kotoba/Resource])
+    (:implements [:it-services-management-isco-1330/DomainGovernedArtifact])
+    (:primary-key :it-services-management-isco-1330/entityId)
+    (:required [:it-services-management-isco-1330/entityId :it-services-management-isco-1330/gateLevel :it-services-management-isco-1330/isApproved :it-services-management-isco-1330/approvedBy :it-services-management-isco-1330/decisionTimestamp :it-services-management-isco-1330/rationale])
+    (:invariant "For every InfrastructureAsset linked to a ServiceEngagement, the asset's assetTag must match the engagement's scopeDescription pattern.")
+    (:meaning "Guarantees that all assets under an engagement are within the declared scope."))
+
+  (class :it-services-management-isco-1330/ServiceEngagement
+    (:extends [:kotoba/Resource])
+    (:implements [:it-services-management-isco-1330/DomainGovernedArtifact])
+    (:primary-key :it-services-management-isco-1330/entityId)
+    (:required [:it-services-management-isco-1330/entityId :it-services-management-isco-1330/businessName :it-services-management-isco-1330/scopeDescription :it-services-management-isco-1330/monthlyFeeYen :it-services-management-isco-1330/isActive :it-services-management-isco-1330/signedAt])
+    (:invariant "Once a ChangeRecord has occurredAt set, no property may be altered.")
+    (:meaning "Prevents modification of logged change records after execution."))
+
+  (class :it-services-management-isco-1330/ChangeRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:it-services-management-isco-1330/DomainGovernedArtifact])
+    (:primary-key :it-services-management-isco-1330/entityId)
+    (:required [:it-services-management-isco-1330/entityId :it-services-management-isco-1330/changeType :it-services-management-isco-1330/proposedBy :it-services-management-isco-1330/gatedBy :it-services-management-isco-1330/occurredAt :it-services-management-isco-1330/isReversible])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable audit-ledger entry recording a change to infrastructure or governance state."))
+
+  (relation :it-services-management-isco-1330/assetWalkthrough
+    (:from :it-services-management-isco-1330/WalkthroughRecord)
+    (:to :it-services-management-isco-1330/InfrastructureAsset)
+    (:foreign-key :it-services-management-isco-1330/entityId))
+
+  (relation :it-services-management-isco-1330/gateChangeRecord
+    (:from :it-services-management-isco-1330/GovernanceGate)
+    (:to :it-services-management-isco-1330/ChangeRecord)
+    (:foreign-key :it-services-management-isco-1330/entityId))
+
+  (relation :it-services-management-isco-1330/engagementAsset
+    (:from :it-services-management-isco-1330/ServiceEngagement)
+    (:to :it-services-management-isco-1330/InfrastructureAsset)
+    (:foreign-key :it-services-management-isco-1330/entityId))
+
+  (relation :it-services-management-isco-1330/engagementWalkthrough
+    (:from :it-services-management-isco-1330/ServiceEngagement)
+    (:to :it-services-management-isco-1330/WalkthroughRecord)
+    (:foreign-key :it-services-management-isco-1330/entityId))
+
+  (relation :it-services-management-isco-1330/gateWalkthrough
+    (:from :it-services-management-isco-1330/GovernanceGate)
+    (:to :it-services-management-isco-1330/WalkthroughRecord)
+    (:foreign-key :it-services-management-isco-1330/entityId))
+
+  (action :it-services-management-isco-1330/register-infrastructure-asset
+    (:target :it-services-management-isco-1330/InfrastructureAsset)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new physical or logical asset into the managed inventory."))
+
+  (action :it-services-management-isco-1330/initiate-robot-walkthrough
+    (:target :it-services-management-isco-1330/WalkthroughRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Dispatch the hardware-support robot to perform a server-room walkthrough under governor gating."))
+
+  (action :it-services-management-isco-1330/approve-governance-gate
+    (:target :it-services-management-isco-1330/GovernanceGate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approve a pending governance gate decision for a proposed action."))
+
+  (action :it-services-management-isco-1330/open-service-engagement
+    (:target :it-services-management-isco-1330/ServiceEngagement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new service engagement with a small business for infrastructure management."))
+
+  (action :it-services-management-isco-1330/log-change-record
+    (:target :it-services-management-isco-1330/ChangeRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Append an immutable entry to the audit ledger recording a change event."))
+
+)
