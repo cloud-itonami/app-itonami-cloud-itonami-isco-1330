@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WalkthroughRecord } from './WalkthroughRecord.js';
-import type { ServiceEngagement } from './ServiceEngagement.js';
+import type { Isco1330SchemeEntry } from './Isco1330SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace InfrastructureAsset {
+export namespace Isco1330Receipt {
   export type PropertyKeys =
-    | 'assetTag'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isOperational'
-    | 'lastInventoryCheck'
-    | 'powerDrawKw'
-    | 'rackPosition'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly engagements: $SingleLinkAccessor<ServiceEngagement>;
-    readonly inspectedAssets: $SingleLinkAccessor<WalkthroughRecord>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco1330SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssetTag'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assetTag: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,12 +58,6 @@ export namespace InfrastructureAsset {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -76,27 +70,39 @@ export namespace InfrastructureAsset {
     /**
      *   property status: active
      *
-     *   display name: 'IsOperational'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isOperational: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastInventoryCheck'
+     *   display name: 'ReceiptId'
      */
-    readonly lastInventoryCheck: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'PowerDrawKw'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly powerDrawKw: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RackPosition'
+     *   display name: 'RootCid'
      */
-    readonly rackPosition: $PropType['integer'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,38 +115,44 @@ export namespace InfrastructureAsset {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<InfrastructureAsset, InfrastructureAsset.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco1330Receipt, Isco1330Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof InfrastructureAsset.Props = keyof InfrastructureAsset.Props,
-  > = $Osdk.Instance<InfrastructureAsset, OPTIONS, K>;
+    K extends keyof Isco1330Receipt.Props = keyof Isco1330Receipt.Props,
+  > = $Osdk.Instance<Isco1330Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof InfrastructureAsset.Props = keyof InfrastructureAsset.Props,
+    K extends keyof Isco1330Receipt.Props = keyof Isco1330Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface InfrastructureAsset extends $ObjectTypeDefinition {
+export interface Isco1330Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'InfrastructureAsset';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco1330Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: InfrastructureAsset.ObjectSet;
-    props: InfrastructureAsset.Props;
-    linksType: InfrastructureAsset.Links;
-    strictProps: InfrastructureAsset.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'InfrastructureAsset';
-    description: 'A physical or logical asset (server, switch, cable run) managed by the IT services practice.';
-    displayName: 'Infrastructure Asset';
+    objectSet: Isco1330Receipt.ObjectSet;
+    props: Isco1330Receipt.Props;
+    linksType: Isco1330Receipt.Links;
+    strictProps: Isco1330Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco1330Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-1330.';
+    displayName: 'ISCO-1330 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,24 @@ export interface InfrastructureAsset extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      engagements: $ObjectMetadata.Link<ServiceEngagement, false>;
-      inspectedAssets: $ObjectMetadata.Link<WalkthroughRecord, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco1330SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssetTag'
+       *   display name: 'CanonicalTargetId'
        */
-      assetTag: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,12 +193,6 @@ export interface InfrastructureAsset extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -200,27 +205,39 @@ export interface InfrastructureAsset extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOperational'
+       *   display name: 'OntologyVerificationState'
        */
-      isOperational: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastInventoryCheck'
+       *   display name: 'ReceiptId'
        */
-      lastInventoryCheck: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PowerDrawKw'
+       *   display name: 'RepositoryAnchorId'
        */
-      powerDrawKw: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RackPosition'
+       *   display name: 'RootCid'
        */
-      rackPosition: $PropertyDef<'integer', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,22 +250,28 @@ export interface InfrastructureAsset extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.InfrastructureAsset';
+    rid: 'ri.Isco1330Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const InfrastructureAsset = {
+export const Isco1330Receipt = {
   type: 'object',
-  apiName: 'InfrastructureAsset',
+  apiName: 'Isco1330Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.InfrastructureAsset',
+    rid: 'ri.Isco1330Receipt',
   },
-} satisfies InfrastructureAsset & { internalDoNotUseMetadata: { rid: string } } as InfrastructureAsset;
+} satisfies Isco1330Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco1330Receipt;

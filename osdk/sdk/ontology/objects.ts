@@ -1,5 +1,6 @@
-export { ChangeRecord } from './objects/ChangeRecord.js';
-export { GovernanceGate } from './objects/GovernanceGate.js';
-export { InfrastructureAsset } from './objects/InfrastructureAsset.js';
-export { ServiceEngagement } from './objects/ServiceEngagement.js';
-export { WalkthroughRecord } from './objects/WalkthroughRecord.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isco1330ConceptNode } from './objects/Isco1330ConceptNode.js';
+export { Isco1330CrosswalkEdge } from './objects/Isco1330CrosswalkEdge.js';
+export { Isco1330Receipt } from './objects/Isco1330Receipt.js';
+export { Isco1330SchemeEntry } from './objects/Isco1330SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
