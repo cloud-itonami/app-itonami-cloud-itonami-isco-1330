@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { InfrastructureAsset } from './InfrastructureAsset.js';
-import type { WalkthroughRecord } from './WalkthroughRecord.js';
+import type { Isco1330ConceptNode } from './Isco1330ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ServiceEngagement {
+export namespace Isco1330CrosswalkEdge {
   export type PropertyKeys =
-    | 'businessName'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'monthlyFeeYen'
-    | 'scopeDescription'
-    | 'signedAt'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly managedAssets: InfrastructureAsset.ObjectSet;
-    readonly walkthroughRecords: WalkthroughRecord.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco1330ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BusinessName'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly businessName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -52,15 +58,15 @@ export namespace ServiceEngagement {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -76,27 +82,33 @@ export namespace ServiceEngagement {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'MappingRelation'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MonthlyFeeYen'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly monthlyFeeYen: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScopeDescription'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly scopeDescription: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SignedAt'
+     *   display name: 'TargetConceptCode'
      */
-    readonly signedAt: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace ServiceEngagement {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ServiceEngagement, ServiceEngagement.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco1330CrosswalkEdge, Isco1330CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ServiceEngagement.Props = keyof ServiceEngagement.Props,
-  > = $Osdk.Instance<ServiceEngagement, OPTIONS, K>;
+    K extends keyof Isco1330CrosswalkEdge.Props = keyof Isco1330CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco1330CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ServiceEngagement.Props = keyof ServiceEngagement.Props,
+    K extends keyof Isco1330CrosswalkEdge.Props = keyof Isco1330CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ServiceEngagement extends $ObjectTypeDefinition {
+export interface Isco1330CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ServiceEngagement';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco1330CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ServiceEngagement.ObjectSet;
-    props: ServiceEngagement.Props;
-    linksType: ServiceEngagement.Links;
-    strictProps: ServiceEngagement.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ServiceEngagement';
-    description: 'A contractual engagement between the IT services practice and a small business for ongoing infrastructure management.';
-    displayName: 'Service Engagement';
+    objectSet: Isco1330CrosswalkEdge.ObjectSet;
+    props: Isco1330CrosswalkEdge.Props;
+    linksType: Isco1330CrosswalkEdge.Links;
+    strictProps: Isco1330CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco1330CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-1330 concepts to external registries.';
+    displayName: 'ISCO-1330 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,30 @@ export interface ServiceEngagement extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      managedAssets: $ObjectMetadata.Link<InfrastructureAsset, true>;
-      walkthroughRecords: $ObjectMetadata.Link<WalkthroughRecord, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco1330ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BusinessName'
+       *   display name: 'CanonicalTargetId'
        */
-      businessName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,15 +193,15 @@ export interface ServiceEngagement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +217,33 @@ export interface ServiceEngagement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'MappingRelation'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MonthlyFeeYen'
+       *   display name: 'OntologyVerificationState'
        */
-      monthlyFeeYen: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScopeDescription'
+       *   display name: 'RepositoryAnchorId'
        */
-      scopeDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SignedAt'
+       *   display name: 'TargetConceptCode'
        */
-      signedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface ServiceEngagement extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ServiceEngagement';
+    rid: 'ri.Isco1330CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ServiceEngagement = {
+export const Isco1330CrosswalkEdge = {
   type: 'object',
-  apiName: 'ServiceEngagement',
+  apiName: 'Isco1330CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ServiceEngagement',
+    rid: 'ri.Isco1330CrosswalkEdge',
   },
-} satisfies ServiceEngagement & { internalDoNotUseMetadata: { rid: string } } as ServiceEngagement;
+} satisfies Isco1330CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco1330CrosswalkEdge;
